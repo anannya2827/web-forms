@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-wrapper">
+        <div class="form-header">
+            <h2>Join the Experience</h2>
+            <p>Elevate your craft. Elevate your future.</p>
+        </div>
+        
+        <form id="registrationForm" novalidate>
+            
+            <div class="form-section">
+                <h3>01. Personal Profile</h3>
+                
+                <div class="input-group">
+                    <input type="text" id="fullName" name="fullName" placeholder=" " required minlength="3">
+                    <label for="fullName">Full Name *</label>
+                    <span class="error-text" id="nameError"></span>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder=" " required>
+                    <label for="email">Email Address *</label>
+                    <span class="error-text" id="emailError"></span>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <input type="tel" id="phone" name="phone" placeholder=" " required pattern="^[0-9]{10,12}$">
+                        <label for="phone">Phone (10-12 digits) *</label>
+                        <span class="error-text" id="phoneError"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="date" id="dob" name="dob" required>
+                        <label for="dob" class="static-label">Date of Birth *</label>
+                        <span class="error-text" id="dobError"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>02. Preferences</h3>
+
+                <div class="input-group">
+                    <input type="number" id="experience" name="experience" min="1" max="10" placeholder=" " required>
+                    <label for="experience">Skill Level (1 - 10) *</label>
+                    <span class="error-text" id="expError"></span>
+                </div>
+
+                <div class="input-group slider-group">
+                    <div class="slider-label-wrapper">
+                        <label>Weekly Dedication *</label>
+                        <span class="range-value"><output id="hoursVal">10</output> hours</span>
+                    </div>
+                    <input type="range" id="hours" name="hours" min="2" max="20" value="10" oninput="hoursVal.value = this.value">
+                </div>
+
+                <div class="input-group color-group">
+                    <div class="color-content-right">
+                        <label for="themeColor">Preferred Accent Theme</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="themeColor" name="themeColor" value="#a78bfa">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>03. Security</h3>
+                
+                <div class="input-group">
+                    <input type="password" id="password" name="password" placeholder=" " required minlength="8">
+                    <label for="password">Password *</label>
+                    <span class="error-text" id="passwordError"></span>
+                </div>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" class="checkbox-label">
+                        <span class="custom-checkbox"></span>
+                        I agree to the terms & conditions *
+                    </label>
+                    <span class="error-text" id="termsError"></span>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span>Complete Registration</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </form>
+        
+        <div id="successMessage" class="toast hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Registration Completed Successfully!
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
